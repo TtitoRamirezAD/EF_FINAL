@@ -1,0 +1,120 @@
+
+$color-azul: #0000ff;
+$color-rojo: #ff0000;
+$color-amarillo: #ffff00;
+$color-blanco: #ffffff;
+$color-negro: #000000;
+$fuente-base: Arial, Helvetica, sans-serif;
+
+
+@mixin tarjeta-hover($escala: 1.02, $sombra-x: 0px, $sombra-y: 8px, $sombra-blur: 0px, $sombra-color: $color-azul) {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: scale($escala);
+    border-color: $sombra-color;
+    box-shadow: $sombra-x $sombra-y $sombra-blur $sombra-color;
+  }
+}
+
+
+:root {
+  --bs-primary: #{$color-azul};
+  --bs-danger: #{$color-rojo};
+  --bs-warning: #{$color-amarillo};
+}
+
+.store-bg {
+  background-color: $color-blanco;
+  color: $color-negro;
+  font-family: $fuente-base;
+}
+
+.search-form {
+  max-width: 440px;
+}
+
+.search-input,
+.filter-box {
+  border: 2px solid $color-negro;
+}
+
+.product-card {
+  border: 2px solid $color-negro;
+  background-color: $color-blanco;
+  @include tarjeta-hover(1.02, 0px, 8px, 0px, $color-azul);
+}
+
+.product-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.btn-add-cart {
+  transition: transform 0.15s ease;
+
+  &:active {
+    transform: scale(0.94);
+    animation: pulsoBoton 0.25s ease;
+  }
+}
+
+.custom-toast {
+  border: 2px solid $color-negro;
+  animation: toastEntrada 0.35s ease forwards;
+}
+
+@keyframes pulsoBoton {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.93);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes toastEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes skeletonCarga {
+  0% {
+    background-color: $color-amarillo;
+    opacity: 0.55;
+  }
+  50% {
+    background-color: $color-azul;
+    opacity: 0.35;
+  }
+  100% {
+    background-color: $color-amarillo;
+    opacity: 0.55;
+  }
+}
+
+.skeleton-box {
+  width: 100%;
+  height: 150px;
+  overflow: hidden;
+  border: 1px solid $color-negro;
+  animation: skeletonCarga 1.2s infinite ease-in-out;
+}
+
+@media (min-width: 768px) {
+  .filter-box {
+    position: sticky;
+    top: 76px;
+  }
+}
